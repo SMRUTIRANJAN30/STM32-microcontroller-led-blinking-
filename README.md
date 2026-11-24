@@ -1,62 +1,54 @@
-# STM32-microcontroller-led-blinking-
-Basic STM32 Nucleo LED blinking project using GPIO configured in output mode. This project demonstrates microcontroller initialization, pin configuration, and delay-based LED toggling using Embedded C in STM32CubeIDE.
-STM32 Nucleo LED Blink using CubeMX, STM32CubeIDE and Proteus
+# STM32 LED Blink
 
-This project is a basic LED blinking program for the STM32 Nucleo board.
-The code is first generated with the help of STM32CubeMX. After that the program is written and built in STM32CubeIDE.
-The generated hex file is used for simulation in Proteus.
-For real hardware implementation the code is directly uploaded to the STM32 board using STM32CubeIDE or Keil.
+Blink an LED from an STM32 GPIO pin. The project is generated in STM32CubeMX, built in STM32CubeIDE and simulated in Proteus.
 
-Software used
-STM32CubeMX
-STM32CubeIDE
-Proteus
-Keil uVision (optional)
+<img src="images/proteus-circuit.jpeg" alt="Proteus circuit: LED between 3.3 V and pin PA5 of an STM32F103C6" width="420">
 
-Hardware used
-STM32 Nucleo board
-On board LED or external LED
-USB cable
+## Overview
 
-Step 1 – Creating the project using STM32CubeMX
+| Item | Detail |
+|---|---|
+| Microcontroller in the simulation | STM32F103C6 |
+| LED pin | PA5, GPIO output |
+| LED wiring | 3.3 V to LED to PA5, so the LED is on when PA5 is low |
+| Tools | STM32CubeMX, STM32CubeIDE, Proteus |
 
-Open STM32CubeMX and select your Nucleo board.
-In the pinout section select the LED pin and set it as GPIO output.
-Keep the clock configuration as default.
-In project manager select the toolchain as STM32CubeIDE and give a project name.
-Click on generate code.
-After this the project will be created automatically.
+## Files
 
-Step 2 – Writing the program in STM32CubeIDE
+| Path | Contents |
+|---|---|
+| [firmware/stm32f103c6_led_blink.hex](firmware/stm32f103c6_led_blink.hex) | Built firmware |
+| [simulation/stm32_led_blink.pdsprj](simulation/stm32_led_blink.pdsprj) | Proteus project |
+| [images/](images) | Circuit picture |
 
-Open the generated project in STM32CubeIDE.
-Go to Core folder then open Src and select main.c file.
-Inside the while(1) loop write the code to toggle the LED using HAL_GPIO_TogglePin and give some delay using HAL_Delay.
-Build the project.
-After building the hex file will be generated.
+The CubeIDE source project is not included in this repository.
 
-Step 3 – Simulation in Proteus using hex file
+## Run the simulation
 
-Open Proteus and select the same STM32 microcontroller.
-Connect an LED to the same GPIO pin which was used in CubeMX.
-Double click on the controller and load the generated hex file.
-Run the simulation and the LED will start blinking.
+1. Open the project from `simulation/` in Proteus.
+2. Double-click the microcontroller. If the program file is not found, select the `.hex` from `firmware/`.
+3. Start the simulation. The LED blinks.
 
-Step 4 – Running on real hardware
+## Build it yourself
 
-Connect the STM32 Nucleo board to the PC using USB.
-Click on run in STM32CubeIDE and the code will be flashed into the board.
-The on board LED will start blinking.
+1. In STM32CubeMX, select your microcontroller or board and set the LED pin as `GPIO_Output`.
+2. Choose STM32CubeIDE as the toolchain and generate the code.
+3. In `Core/Src/main.c`, add this inside `while (1)`:
 
-If you are using Keil, open the project, build it and flash it using ST Link.
+```c
+HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+HAL_Delay(500);
+```
 
-Result
+4. Build the project. Enable hex output in the build settings if you need a `.hex` file.
 
-The LED blinks with a fixed delay in both Proteus simulation and real hardware.
+## On real hardware
 
-Learning outcome
+- Build for the exact chip on your board. The included `.hex` is for the STM32F103C6.
+- Check which pin your board's LED uses. On many Nucleo-64 boards it is PA5.
+- For an external LED, add a series resistor of about 330 ohm. The simulation circuit leaves it out.
 
-This project helps in understanding GPIO configuration, code generation using CubeMX, building the project in STM32CubeIDE, generating hex file, simulation in Proteus and flashing the code into real hardware.
+## Author
 
-Author
-Smrutiranjan Sahoo
+**Smrutiranjan Sahoo**, Electronics and Communication Engineering
+[GitHub](https://github.com/SMRUTIRANJAN30) · [Email](mailto:smrutiranjansahoopikun@gmail.com)
